@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 644" width="1160" height="644" role="img" aria-label="SO-ARM101 x RK3588 20Hz HIL System Architecture">
+  <defs>
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+      .title { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 12.5px; font-weight: 500; fill: #475569; }
+      .panel-title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .panel-sub { font-size: 11.5px; font-weight: 500; fill: #475569; }
+      .rk-banner { font-size: 13px; font-weight: 700; fill: #f8fafc; }
+      .group-title { font-size: 12.5px; font-weight: 700; }
+      .layer-label { font-size: 11px; font-weight: 700; letter-spacing: 0.2px; }
+      .card-badge { font-size: 10.5px; font-weight: 700; }
+      .card-title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .card-body { font-size: 11.5px; font-weight: 400; fill: #334155; }
+      .card-meta { font-size: 11px; font-weight: 500; fill: #475569; }
+      .arrow-title { font-size: 11px; font-weight: 700; }
+      .arrow-sub { font-size: 10px; font-weight: 500; fill: #475569; }
+      .divider-text { font-size: 11px; font-weight: 700; fill: #b91c1c; }
+    </style>
+
+    <!-- Arrow markers -->
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/>
+    </marker>
+
+    <!-- Subtle drop shadow -->
+    <filter id="shadow-sm" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Canvas Background (Readable in both GitHub Light & Dark Modes) -->
+  <rect x="6" y="6" width="1148" height="632" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Top Header -->
+  <text x="580" y="36" text-anchor="middle" class="font-sans title">SO-ARM101 × RK3588 20 Hz 硬件在环（HIL）系统架构</text>
+  <text x="580" y="57" text-anchor="middle" class="font-sans subtitle">三范式全端侧推理闭环 · PC 仅负责 MuJoCo 物理仿真与中控台显示，零 AI / IK 算力依赖</text>
+
+  <!-- ==================== LEFT PANEL: PC HOST ==================== -->
+  <rect x="24" y="76" width="276" height="542" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" filter="url(#shadow-sm)"/>
+
+  <!-- PC Header -->
+  <rect x="38" y="88" width="248" height="44" rx="8" fill="#f1f5f9"/>
+  <text x="162" y="107" text-anchor="middle" class="font-sans panel-title">PC Host (Windows)</text>
+  <text x="162" y="124" text-anchor="middle" class="font-sans panel-sub">仅仿真与监控 · 零 AI / IK 算力</text>
+
+  <!-- PC Card 1: Web Cockpit -->
+  <rect x="38" y="150" width="248" height="162" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+  <rect x="50" y="162" width="166" height="20" rx="5" fill="#e0f2fe"/>
+  <text x="58" y="176" class="font-sans card-badge" fill="#0369a1">FastAPI · WebSocket · ECharts 5</text>
+  <text x="50" y="204" class="font-sans card-title">Web 整合中控台</text>
+  <text x="50" y="228" class="font-sans card-body">• 自然语言指令输入与 3 模式热切换</text>
+  <text x="50" y="250" class="font-sans card-body">• 3D 自由视窗 + 双摄掩码叠加</text>
+  <text x="50" y="272" class="font-sans card-body">• RK3588 实机 CPU/NPU/内存遥测</text>
+  <text x="50" y="294" class="font-sans card-body">• 跨模式进程防 OOM 互斥调度</text>
+
+  <!-- PC Internal Connector -->
+  <line x1="162" y1="316" x2="162" y2="364" stroke="#64748b" stroke-width="1.8" marker-start="url(#arrow-slate)" marker-end="url(#arrow-slate)"/>
+  <rect x="96" y="329" width="132" height="20" rx="4" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="162" y="343" text-anchor="middle" class="font-sans arrow-sub">仿真控制 / 状态同步</text>
+
+  <!-- PC Card 2: MuJoCo 20Hz -->
+  <rect x="38" y="370" width="248" height="216" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="50" y="382" width="128" height="20" rx="5" fill="#fef3c7"/>
+  <text x="58" y="396" class="font-sans card-badge" fill="#b45309">20 Hz 物理仿真闭环</text>
+  <text x="50" y="424" class="font-sans card-title">MuJoCo 物理引擎</text>
+  <text x="50" y="449" class="font-sans card-body">• SO-ARM101 6-DoF 动力学仿真</text>
+  <text x="50" y="472" class="font-sans card-body">• 双 512×512 RGB (top + wrist)</text>
+  <text x="50" y="495" class="font-sans card-body">• 场景自动联动切换：</text>
+  <text x="60" y="516" class="font-sans card-meta">SmolVLA 原版纯色 XML</text>
+  <text x="60" y="535" class="font-sans card-meta">DualSys v2 写实纹理 XML</text>
+  <text x="50" y="562" class="font-sans card-body">• 单线程 OpenGL 离屏渲染</text>
+
+  <!-- ==================== MIDDLE BRIDGE BACKGROUND ==================== -->
+  <rect x="318" y="76" width="176" height="542" rx="10" fill="#eff6ff" fill-opacity="0.55" stroke="#bfdbfe" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="406" y="102" text-anchor="middle" class="font-sans arrow-title" fill="#1e40af">1 Gbps 千兆以太网直连</text>
+  <text x="406" y="119" text-anchor="middle" class="font-sans arrow-sub">192.168.66.1 ↔ 192.168.66.2</text>
+
+  <!-- ==================== RIGHT PANEL: RK3588 ==================== -->
+  <rect x="512" y="76" width="624" height="542" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="1.8" filter="url(#shadow-sm)"/>
+
+  <!-- RK3588 Top Banner -->
+  <rect x="524" y="88" width="600" height="38" rx="8" fill="#0f172a"/>
+  <text x="824" y="112" text-anchor="middle" class="font-sans rk-banner">RK3588 QuarkPi-CA2 · 4 GB RAM (Swap = 0) · 3-Core 6 TOPS NPU · 100% 端侧推理</text>
+
+  <!-- ===== SUB-GROUP 1: DualSys 共存组 ===== -->
+  <rect x="526" y="138" width="596" height="310" rx="10" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="540" y="159" class="font-sans group-title" fill="#0369a1">DualSys 双系统共存组（:5560 + :8081 · 整机已用 678 MB · CPU / NPU 零争抢）</text>
+
+  <!-- System 2 Band -->
+  <rect x="538" y="170" width="572" height="114" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="550" y="187" class="font-sans layer-label" fill="#6d28d9">System 2 · 高层语义规划与目标感知</text>
+
+  <!-- Box: Qwen3-0.6B -->
+  <rect x="550" y="196" width="256" height="78" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+  <rect x="560" y="204" width="188" height="18" rx="4" fill="#ede9fe"/>
+  <text x="568" y="217" class="font-sans card-badge" fill="#6d28d9">4×Cortex-A76 CPU (taskset 4-7)</text>
+  <text x="560" y="241" class="font-sans card-title">Qwen3-0.6B Q4_K_M + GBNF</text>
+  <text x="560" y="261" class="font-sans card-meta">llama.cpp (:8081) · 29.2 tok/s · 501 MB</text>
+
+  <!-- Arrow: Qwen3 <-> YOLOE -->
+  <line x1="812" y1="235" x2="844" y2="235" stroke="#0d9488" stroke-width="1.8" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
+
+  <!-- Box: YOLOE -->
+  <rect x="850" y="196" width="248" height="78" rx="8" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <rect x="860" y="204" width="136" height="18" rx="4" fill="#ccfbf1"/>
+  <text x="868" y="217" class="font-sans card-badge" fill="#0f766e">NPU Core 0 (独立绑定)</text>
+  <text x="860" y="241" class="font-sans card-title">YOLOE-11s-seg SAVPE INT8</text>
+  <text x="860" y="261" class="font-sans card-meta">零训练分割 · ~41 ms · mIoU 0.979</text>
+
+  <!-- System 1 Band -->
+  <rect x="538" y="320" width="572" height="118" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="550" y="337" class="font-sans layer-label" fill="#047857">System 1 · 20 Hz 底层动作生成（两种控制策略热切换）</text>
+
+  <!-- Box: VP-ACT -->
+  <rect x="550" y="352" width="262" height="76" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="560" y="360" width="218" height="18" rx="4" fill="#dbeafe"/>
+  <text x="568" y="373" class="font-sans card-badge" fill="#1d4ed8">NPU Core 1/2 (单核) · DualSys · VP-ACT</text>
+  <text x="560" y="397" class="font-sans card-title">4-ch ACT FP16 (RGB + Mask)</text>
+  <text x="560" y="416" class="font-sans card-meta">RTT 131.4 ms · M3 94.4% · VmHWM 111.5 MB</text>
+
+  <!-- Box: Geo-IK -->
+  <rect x="832" y="352" width="266" height="76" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+  <rect x="842" y="360" width="204" height="18" rx="4" fill="#d1fae5"/>
+  <text x="850" y="373" class="font-sans card-badge" fill="#047857">CPU C++17 原生 · DualSys · Geo-IK</text>
+  <text x="842" y="397" class="font-sans card-title">解析雅可比 + 5-DoF LM-IK</text>
+  <text x="842" y="416" class="font-sans card-meta">IK 8~10 ms · 72压测 100% · VmHWM 110.1 MB</text>
+
+  <!-- ===== MUTUAL EXCLUSION DIVIDER ===== -->
+  <line x1="534" y1="466" x2="1114" y2="466" stroke="#fca5a5" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <rect x="698" y="455" width="252" height="22" rx="11" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+  <text x="824" y="470" text-anchor="middle" class="font-sans divider-text">进程互斥启停 · 防 4 GB 无 Swap OOM</text>
+
+  <!-- ===== SUB-GROUP 2: E2E-VLA · SmolVLA 独占组 ===== -->
+  <rect x="526" y="484" width="596" height="122" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="540" y="505" class="font-sans group-title" fill="#b45309">E2E-VLA · SmolVLA 独占组（:5561 · 3-Core FP16 · VmHWM 1,182.4 MB · 0 Fallback）</text>
+
+  <!-- Box: SigLIP -->
+  <rect x="550" y="518" width="234" height="74" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="560" y="526" width="136" height="18" rx="4" fill="#fef3c7"/>
+  <text x="568" y="539" class="font-sans card-badge" fill="#b45309">NPU Core 0 ‖ Core 1</text>
+  <text x="560" y="563" class="font-sans card-title">SigLIP Vision FP16</text>
+  <text x="560" y="582" class="font-sans card-meta">双摄并行视觉特征编码</text>
+
+  <!-- Arrow: SigLIP -> SmolVLM2 -->
+  <line x1="786" y1="555" x2="824" y2="555" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Box: SmolVLM2 + Expert -->
+  <rect x="832" y="518" width="266" height="74" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="842" y="526" width="84" height="18" rx="4" fill="#ffedd5"/>
+  <text x="850" y="539" class="font-sans card-badge" fill="#9a3412">NPU Core 2</text>
+  <text x="842" y="563" class="font-sans card-title">SmolVLM2 + Action Expert (×5)</text>
+  <text x="842" y="582" class="font-sans card-meta">50 步 Chunk · RTT 2.41 s · 83.3% (零掉点)</text>
+
+  <!-- ==================== TOP-LAYER ARROWS (ABOVE ALL PANELS) ==================== -->
+
+  <!-- System 2 (YOLOE) -> System 1 (VP-ACT & Geo-IK) -->
+  <line x1="974" y1="274" x2="974" y2="348" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <path d="M 974 298 L 680 298 L 680 348" fill="none" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <rect x="738" y="288" width="154" height="19" rx="4" fill="#ffffff" stroke="#99f6e4" stroke-width="1"/>
+  <text x="815" y="301" text-anchor="middle" class="font-sans arrow-sub" fill="#0f766e">目标 Mask / 像素 + 技能指令</text>
+
+  <!-- Connection 1: PC Cockpit <-> RK3588 Qwen3 (:8081) -->
+  <line x1="305" y1="235" x2="507" y2="235" stroke="#7c3aed" stroke-width="2.2" marker-start="url(#arrow-purple)" marker-end="url(#arrow-purple)"/>
+  <rect x="326" y="189" width="160" height="36" rx="6" fill="#ffffff" stroke="#ddd6fe" stroke-width="1"/>
+  <text x="406" y="205" text-anchor="middle" class="font-sans arrow-title" fill="#6d28d9">HTTP :8081 /completion</text>
+  <text x="406" y="219" text-anchor="middle" class="font-sans arrow-sub">指令 + 物体坐标 ↔ GBNF 队列</text>
+
+  <!-- Connection 2: PC MuJoCo <-> RK3588 DualSys (:5560) -->
+  <line x1="305" y1="390" x2="507" y2="390" stroke="#2563eb" stroke-width="2.2" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+  <rect x="324" y="344" width="164" height="38" rx="6" fill="#ffffff" stroke="#bfdbfe" stroke-width="1"/>
+  <text x="406" y="360" text-anchor="middle" class="font-sans arrow-title" fill="#1d4ed8">TCP :5560 (VLA1 / VLA2)</text>
+  <text x="406" y="375" text-anchor="middle" class="font-sans arrow-sub">JPEG + qpos ↔ 动作块 / [N,6]</text>
+
+  <!-- Connection 3: PC MuJoCo <-> RK3588 SmolVLA (:5561) -->
+  <line x1="305" y1="555" x2="507" y2="555" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6 4" marker-start="url(#arrow-amber)" marker-end="url(#arrow-amber)"/>
+  <rect x="324" y="509" width="164" height="38" rx="6" fill="#ffffff" stroke="#fde68a" stroke-width="1"/>
+  <text x="406" y="525" text-anchor="middle" class="font-sans arrow-title" fill="#b45309">TCP :5561 (互斥切换)</text>
+  <text x="406" y="540" text-anchor="middle" class="font-sans arrow-sub">JPEG + qpos ↔ 50 步 Chunk</text>
+</svg>

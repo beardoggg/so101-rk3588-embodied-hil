@@ -1,0 +1,32 @@
+<mujoco model="yellow_cube">
+  <compiler angle="radian" autolimits="true"/>
+
+  <default>
+    <default class="yellow_cube">
+      <default class="visual">
+        <geom group="2" contype="0" conaffinity="0" density="0" mass="0"/>
+      </default>
+      <default class="collision">
+        <geom group="3" contype="1" conaffinity="1" condim="4"
+              friction="0.90 0.02 0.005" solref="0.006 1"
+              solimp="0.95 0.99 0.001" rgba="0.20 0.75 0.35 0.50"/>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <material name="yellow_cube_mat" rgba="0.96 0.84 0.10 1.0"
+              roughness="0.55" metallic="0.0"/>
+  </asset>
+
+  <worldbody>
+    <body name="yellow_cube" childclass="yellow_cube">
+      <geom name="yellow_cube_visual" class="visual" type="box"
+            pos="0 0 0.019" size="0.019 0.019 0.019" material="yellow_cube_mat"/>
+      <geom name="yellow_cube_col" class="collision" type="box"
+            pos="0 0 0.019" size="0.019 0.019 0.019" mass="0.044"/>
+      <site name="yellow_cube_grasp_site" group="4" type="sphere"
+            pos="0 0 0.019" size="0.006" rgba="0.95 0.25 0.25 0.35"/>
+    </body>
+  </worldbody>
+</mujoco>

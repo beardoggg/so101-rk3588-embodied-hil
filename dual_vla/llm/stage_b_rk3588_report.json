@@ -1,0 +1,1069 @@
+{
+  "part1_20case_benchmark": {
+    "accuracy_pct": 100.0,
+    "passed": 20,
+    "total": 20,
+    "valid_json_pct": 100.0,
+    "per_category": {
+      "colloquial": "5/5 (100.0%)",
+      "multistep": "5/5 (100.0%)",
+      "spatial": "6/6 (100.0%)",
+      "control": "4/4 (100.0%)"
+    },
+    "latency_ms": {
+      "mean": 1791.89,
+      "p50": 1726.49,
+      "max": 2893.93,
+      "mean_gen_tok_s": 29.18
+    },
+    "cases": [
+      {
+        "id": 1,
+        "cat": "colloquial",
+        "text": "帮我把红色的小木块放进蓝色盘子",
+        "ok": true,
+        "expected": [
+          {
+            "op": "pick",
+            "target": "red cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          }
+        ],
+        "got": [
+          {
+            "op": "pick",
+            "target": "red cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"red cube\"},{\"op\":\"place\",\"target\":\"blue bowl\"}]}",
+          "rtt_ms": 2580.69,
+          "prompt_n": 108,
+          "cache_n": 263,
+          "predicted_n": 23,
+          "prompt_ms": 1806.57,
+          "predicted_ms": 747.75,
+          "predicted_per_second": 29.42
+        }
+      },
+      {
+        "id": 2,
+        "cat": "colloquial",
+        "text": "请把绿积木放到牛皮纸箱上面",
+        "ok": true,
+        "expected": [
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "cardboard box"
+          }
+        ],
+        "got": [
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "cardboard box"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"green cube\"},{\"op\":\"place\",\"target\":\"cardboard box\"}]}",
+          "rtt_ms": 1181.55,
+          "prompt_n": 21,
+          "cache_n": 350,
+          "predicted_n": 24,
+          "prompt_ms": 378.29,
+          "predicted_ms": 782.96,
+          "predicted_per_second": 29.38
+        }
+      },
+      {
+        "id": 3,
+        "cat": "colloquial",
+        "text": "put the yellow wooden block onto the white ceramic plate",
+        "ok": true,
+        "expected": [
+          {
+            "op": "pick",
+            "target": "yellow cube"
+          },
+          {
+            "op": "place",
+            "target": "white plate"
+          }
+        ],
+        "got": [
+          {
+            "op": "pick",
+            "target": "yellow cube"
+          },
+          {
+            "op": "place",
+            "target": "white plate"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"yellow cube\"},{\"op\":\"place\",\"target\":\"white plate\"}]}",
+          "rtt_ms": 1115.52,
+          "prompt_n": 19,
+          "cache_n": 350,
+          "predicted_n": 23,
+          "prompt_ms": 343.51,
+          "predicted_ms": 748.57,
+          "predicted_per_second": 29.39
+        }
+      },
+      {
+        "id": 4,
+        "cat": "colloquial",
+        "text": "把红方块移到桌面上",
+        "ok": true,
+        "expected": [
+          {
+            "op": "pick",
+            "target": "red cube"
+          },
+          {
+            "op": "place",
+            "target": "table"
+          }
+        ],
+        "got": [
+          {
+            "op": "pick",
+            "target": "red cube"
+          },
+          {
+            "op": "place",
+            "target": "table"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"red cube\"},{\"op\":\"place\",\"target\":\"table\"}]}",
+          "rtt_ms": 1038.34,
+          "prompt_n": 17,
+          "cache_n": 350,
+          "predicted_n": 22,
+          "prompt_ms": 309.22,
+          "predicted_ms": 712.59,
+          "predicted_per_second": 29.47
+        }
+      },
+      {
+        "id": 5,
+        "cat": "colloquial",
+        "text": "把白盘子里的绿方块掏出来放到蓝碗里",
+        "ok": true,
+        "expected": [
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          }
+        ],
+        "got": [
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"green cube\"},{\"op\":\"place\",\"target\":\"blue bowl\"}]}",
+          "rtt_ms": 1173.95,
+          "prompt_n": 22,
+          "cache_n": 352,
+          "predicted_n": 23,
+          "prompt_ms": 396.23,
+          "predicted_ms": 750.53,
+          "predicted_per_second": 29.31
+        }
+      },
+      {
+        "id": 6,
+        "cat": "multistep",
+        "text": "先把红块放白盘再把绿块放纸箱最后回家",
+        "ok": true,
+        "expected": [
+          {
+            "op": "pick",
+            "target": "red cube"
+          },
+          {
+            "op": "place",
+            "target": "white plate"
+          },
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "cardboard box"
+          },
+          {
+            "op": "home"
+          }
+        ],
+        "got": [
+          {
+            "op": "pick",
+            "target": "red cube"
+          },
+          {
+            "op": "place",
+            "target": "white plate"
+          },
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "cardboard box"
+          },
+          {
+            "op": "home"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"red cube\"},{\"op\":\"place\",\"target\":\"white plate\"},{\"op\":\"pick\",\"target\":\"green cube\"},{\"op\":\"place\",\"target\":\"cardboard box\"},{\"op\":\"home\"}]}",
+          "rtt_ms": 2072.51,
+          "prompt_n": 26,
+          "cache_n": 350,
+          "predicted_n": 46,
+          "prompt_ms": 497.96,
+          "predicted_ms": 1552.91,
+          "predicted_per_second": 28.98
+        }
+      },
+      {
+        "id": 7,
+        "cat": "multistep",
+        "text": "pick the yellow cube into the blue bowl, then move the red cube onto the cardboard box, then go home",
+        "ok": true,
+        "expected": [
+          {
+            "op": "pick",
+            "target": "yellow cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          },
+          {
+            "op": "pick",
+            "target": "red cube"
+          },
+          {
+            "op": "place",
+            "target": "cardboard box"
+          },
+          {
+            "op": "home"
+          }
+        ],
+        "got": [
+          {
+            "op": "pick",
+            "target": "yellow cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          },
+          {
+            "op": "pick",
+            "target": "red cube"
+          },
+          {
+            "op": "place",
+            "target": "cardboard box"
+          },
+          {
+            "op": "home"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"yellow cube\"},{\"op\":\"place\",\"target\":\"blue bowl\"},{\"op\":\"pick\",\"target\":\"red cube\"},{\"op\":\"place\",\"target\":\"cardboard box\"},{\"op\":\"home\"}]}",
+          "rtt_ms": 2179.77,
+          "prompt_n": 31,
+          "cache_n": 350,
+          "predicted_n": 46,
+          "prompt_ms": 595.19,
+          "predicted_ms": 1557.28,
+          "predicted_per_second": 28.9
+        }
+      },
+      {
+        "id": 8,
+        "cat": "multistep",
+        "text": "先把黄木块放蓝碗里，接着把红积木放白盘上",
+        "ok": true,
+        "expected": [
+          {
+            "op": "pick",
+            "target": "yellow cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          },
+          {
+            "op": "pick",
+            "target": "red cube"
+          },
+          {
+            "op": "place",
+            "target": "white plate"
+          }
+        ],
+        "got": [
+          {
+            "op": "pick",
+            "target": "yellow cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          },
+          {
+            "op": "pick",
+            "target": "red cube"
+          },
+          {
+            "op": "place",
+            "target": "white plate"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"yellow cube\"},{\"op\":\"place\",\"target\":\"blue bowl\"},{\"op\":\"pick\",\"target\":\"red cube\"},{\"op\":\"place\",\"target\":\"white plate\"}]}",
+          "rtt_ms": 1914.7,
+          "prompt_n": 29,
+          "cache_n": 350,
+          "predicted_n": 41,
+          "prompt_ms": 517.0,
+          "predicted_ms": 1379.68,
+          "predicted_per_second": 28.99
+        }
+      },
+      {
+        "id": 9,
+        "cat": "multistep",
+        "text": "先把红块放蓝碗，再把绿块放白盘，最后把黄块放纸箱",
+        "ok": true,
+        "expected": [
+          {
+            "op": "pick",
+            "target": "red cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          },
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "white plate"
+          },
+          {
+            "op": "pick",
+            "target": "yellow cube"
+          },
+          {
+            "op": "place",
+            "target": "cardboard box"
+          }
+        ],
+        "got": [
+          {
+            "op": "pick",
+            "target": "red cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          },
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "white plate"
+          },
+          {
+            "op": "pick",
+            "target": "yellow cube"
+          },
+          {
+            "op": "place",
+            "target": "cardboard box"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"red cube\"},{\"op\":\"place\",\"target\":\"blue bowl\"},{\"op\":\"pick\",\"target\":\"green cube\"},{\"op\":\"place\",\"target\":\"white plate\"},{\"op\":\"pick\",\"target\":\"yellow cube\"},{\"op\":\"place\",\"target\":\"cardboard box\"}]}",
+          "rtt_ms": 2649.51,
+          "prompt_n": 30,
+          "cache_n": 353,
+          "predicted_n": 60,
+          "prompt_ms": 561.05,
+          "predicted_ms": 2060.95,
+          "predicted_per_second": 28.63
+        }
+      },
+      {
+        "id": 10,
+        "cat": "multistep",
+        "text": "把绿方块放进蓝碗然后回原位",
+        "ok": true,
+        "expected": [
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          },
+          {
+            "op": "home"
+          }
+        ],
+        "got": [
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          },
+          {
+            "op": "home"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"green cube\"},{\"op\":\"place\",\"target\":\"blue bowl\"},{\"op\":\"home\"}]}",
+          "rtt_ms": 1290.74,
+          "prompt_n": 21,
+          "cache_n": 350,
+          "predicted_n": 27,
+          "prompt_ms": 379.17,
+          "predicted_ms": 886.33,
+          "predicted_per_second": 29.33
+        }
+      },
+      {
+        "id": 11,
+        "cat": "spatial",
+        "text": "把离纸箱最近的方块放进蓝碗",
+        "ok": true,
+        "expected": [
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          }
+        ],
+        "got": [
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"green cube\"},{\"op\":\"place\",\"target\":\"blue bowl\"}]}",
+          "rtt_ms": 1495.07,
+          "prompt_n": 40,
+          "cache_n": 348,
+          "predicted_n": 23,
+          "prompt_ms": 709.32,
+          "predicted_ms": 761.2,
+          "predicted_per_second": 28.9
+        }
+      },
+      {
+        "id": 12,
+        "cat": "spatial",
+        "text": "把离纸箱最近的方块放进蓝碗",
+        "ok": true,
+        "expected": [
+          {
+            "op": "pick",
+            "target": "yellow cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          }
+        ],
+        "got": [
+          {
+            "op": "pick",
+            "target": "yellow cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"yellow cube\"},{\"op\":\"place\",\"target\":\"blue bowl\"}]}",
+          "rtt_ms": 2859.67,
+          "prompt_n": 123,
+          "cache_n": 265,
+          "predicted_n": 23,
+          "prompt_ms": 2074.47,
+          "predicted_ms": 760.75,
+          "predicted_per_second": 28.92
+        }
+      },
+      {
+        "id": 13,
+        "cat": "spatial",
+        "text": "把最左边的方块放到纸箱上",
+        "ok": true,
+        "expected": [
+          {
+            "op": "pick",
+            "target": "red cube"
+          },
+          {
+            "op": "place",
+            "target": "cardboard box"
+          }
+        ],
+        "got": [
+          {
+            "op": "pick",
+            "target": "red cube"
+          },
+          {
+            "op": "place",
+            "target": "cardboard box"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"red cube\"},{\"op\":\"place\",\"target\":\"cardboard box\"}]}",
+          "rtt_ms": 2893.7,
+          "prompt_n": 123,
+          "cache_n": 265,
+          "predicted_n": 24,
+          "prompt_ms": 2075.14,
+          "predicted_ms": 795.25,
+          "predicted_per_second": 28.92
+        }
+      },
+      {
+        "id": 14,
+        "cat": "spatial",
+        "text": "把最右边的方块放进白盘里然后回家",
+        "ok": true,
+        "expected": [
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "white plate"
+          },
+          {
+            "op": "home"
+          }
+        ],
+        "got": [
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "white plate"
+          },
+          {
+            "op": "home"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"green cube\"},{\"op\":\"place\",\"target\":\"white plate\"},{\"op\":\"home\"}]}",
+          "rtt_ms": 2893.93,
+          "prompt_n": 117,
+          "cache_n": 265,
+          "predicted_n": 27,
+          "prompt_ms": 1971.12,
+          "predicted_ms": 896.05,
+          "predicted_per_second": 29.02
+        }
+      },
+      {
+        "id": 15,
+        "cat": "spatial",
+        "text": "pick the cube nearest to the white plate and place it on the cardboard box",
+        "ok": true,
+        "expected": [
+          {
+            "op": "pick",
+            "target": "red cube"
+          },
+          {
+            "op": "place",
+            "target": "cardboard box"
+          }
+        ],
+        "got": [
+          {
+            "op": "pick",
+            "target": "red cube"
+          },
+          {
+            "op": "place",
+            "target": "cardboard box"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"red cube\"},{\"op\":\"place\",\"target\":\"cardboard box\"}]}",
+          "rtt_ms": 1538.27,
+          "prompt_n": 40,
+          "cache_n": 350,
+          "predicted_n": 24,
+          "prompt_ms": 710.74,
+          "predicted_ms": 799.01,
+          "predicted_per_second": 28.79
+        }
+      },
+      {
+        "id": 16,
+        "cat": "spatial",
+        "text": "把离蓝碗最远的方块放到白盘里",
+        "ok": true,
+        "expected": [
+          {
+            "op": "pick",
+            "target": "yellow cube"
+          },
+          {
+            "op": "place",
+            "target": "white plate"
+          }
+        ],
+        "got": [
+          {
+            "op": "pick",
+            "target": "yellow cube"
+          },
+          {
+            "op": "place",
+            "target": "white plate"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"yellow cube\"},{\"op\":\"place\",\"target\":\"white plate\"}]}",
+          "rtt_ms": 1453.43,
+          "prompt_n": 38,
+          "cache_n": 353,
+          "predicted_n": 23,
+          "prompt_ms": 677.36,
+          "predicted_ms": 763.08,
+          "predicted_per_second": 28.83
+        }
+      },
+      {
+        "id": 17,
+        "cat": "control",
+        "text": "回家",
+        "ok": true,
+        "expected": [
+          {
+            "op": "home"
+          }
+        ],
+        "got": [
+          {
+            "op": "home"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"home\"}]}",
+          "rtt_ms": 1920.04,
+          "prompt_n": 97,
+          "cache_n": 265,
+          "predicted_n": 9,
+          "prompt_ms": 1624.37,
+          "predicted_ms": 267.89,
+          "predicted_per_second": 29.86
+        }
+      },
+      {
+        "id": 18,
+        "cat": "control",
+        "text": "急停！立刻停下来",
+        "ok": true,
+        "expected": [
+          {
+            "op": "stop"
+          }
+        ],
+        "got": [
+          {
+            "op": "stop"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"stop\"}]}",
+          "rtt_ms": 566.51,
+          "prompt_n": 15,
+          "cache_n": 350,
+          "predicted_n": 9,
+          "prompt_ms": 274.06,
+          "predicted_ms": 270.86,
+          "predicted_per_second": 29.54
+        }
+      },
+      {
+        "id": 19,
+        "cat": "control",
+        "text": "return to home position",
+        "ok": true,
+        "expected": [
+          {
+            "op": "home"
+          }
+        ],
+        "got": [
+          {
+            "op": "home"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"home\"}]}",
+          "rtt_ms": 524.62,
+          "prompt_n": 13,
+          "cache_n": 350,
+          "predicted_n": 9,
+          "prompt_ms": 239.78,
+          "predicted_ms": 269.92,
+          "predicted_per_second": 29.64
+        }
+      },
+      {
+        "id": 20,
+        "cat": "control",
+        "text": "move the green block from the blue bowl to the table",
+        "ok": true,
+        "expected": [
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "table"
+          }
+        ],
+        "got": [
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "table"
+          }
+        ],
+        "meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"green cube\"},{\"op\":\"place\",\"target\":\"table\"}]}",
+          "rtt_ms": 2495.26,
+          "prompt_n": 105,
+          "cache_n": 265,
+          "predicted_n": 22,
+          "prompt_ms": 1762.61,
+          "predicted_ms": 714.55,
+          "predicted_per_second": 29.39
+        }
+      }
+    ]
+  },
+  "part2_live_yoloe_spatial": {
+    "passed": 3,
+    "total": 3,
+    "runs": [
+      {
+        "seed": 20001,
+        "yoloe_scan_ms": 371.4,
+        "detections": [
+          {
+            "id": 0,
+            "label": "red cube",
+            "cx": 131.6,
+            "cy": 317.5,
+            "conf": 0.969
+          },
+          {
+            "id": 1,
+            "label": "green cube",
+            "cx": 371.5,
+            "cy": 200.5,
+            "conf": 0.95
+          },
+          {
+            "id": 2,
+            "label": "yellow cube",
+            "cx": 229.4,
+            "cy": 241.0,
+            "conf": 0.938
+          },
+          {
+            "id": 3,
+            "label": "blue bowl",
+            "cx": 265.6,
+            "cy": 363.3,
+            "conf": 0.981
+          },
+          {
+            "id": 4,
+            "label": "white plate",
+            "cx": 88.6,
+            "cy": 218.2,
+            "conf": 0.989
+          },
+          {
+            "id": 5,
+            "label": "cardboard box",
+            "cx": 420.8,
+            "cy": 287.7,
+            "conf": 0.828
+          }
+        ],
+        "gt_nearest_to_box": "green cube",
+        "got": [
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          }
+        ],
+        "ok": true,
+        "qwen_meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"green cube\"},{\"op\":\"place\",\"target\":\"blue bowl\"}]}",
+          "rtt_ms": 2859.35,
+          "prompt_n": 122,
+          "cache_n": 265,
+          "predicted_n": 23,
+          "prompt_ms": 2067.38,
+          "predicted_ms": 760.25,
+          "predicted_per_second": 28.94
+        }
+      },
+      {
+        "seed": 20002,
+        "yoloe_scan_ms": 384.4,
+        "detections": [
+          {
+            "id": 0,
+            "label": "red cube",
+            "cx": 52.0,
+            "cy": 243.9,
+            "conf": 0.973
+          },
+          {
+            "id": 1,
+            "label": "green cube",
+            "cx": 282.8,
+            "cy": 247.4,
+            "conf": 0.91
+          },
+          {
+            "id": 2,
+            "label": "yellow cube",
+            "cx": 131.4,
+            "cy": 217.3,
+            "conf": 0.957
+          },
+          {
+            "id": 3,
+            "label": "blue bowl",
+            "cx": 175.7,
+            "cy": 344.0,
+            "conf": 0.981
+          },
+          {
+            "id": 4,
+            "label": "white plate",
+            "cx": 405.3,
+            "cy": 216.7,
+            "conf": 0.985
+          },
+          {
+            "id": 5,
+            "label": "cardboard box",
+            "cx": 348.7,
+            "cy": 340.7,
+            "conf": 0.774
+          }
+        ],
+        "gt_nearest_to_box": "green cube",
+        "got": [
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          }
+        ],
+        "ok": true,
+        "qwen_meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"green cube\"},{\"op\":\"place\",\"target\":\"blue bowl\"}]}",
+          "rtt_ms": 2785.45,
+          "prompt_n": 118,
+          "cache_n": 269,
+          "predicted_n": 23,
+          "prompt_ms": 2003.77,
+          "predicted_ms": 759.14,
+          "predicted_per_second": 28.98
+        }
+      },
+      {
+        "seed": 20003,
+        "yoloe_scan_ms": 346.2,
+        "detections": [
+          {
+            "id": 0,
+            "label": "red cube",
+            "cx": 215.5,
+            "cy": 250.6,
+            "conf": 0.961
+          },
+          {
+            "id": 1,
+            "label": "green cube",
+            "cx": 308.6,
+            "cy": 233.1,
+            "conf": 0.938
+          },
+          {
+            "id": 2,
+            "label": "yellow cube",
+            "cx": 183.5,
+            "cy": 329.8,
+            "conf": 0.985
+          },
+          {
+            "id": 3,
+            "label": "blue bowl",
+            "cx": 423.9,
+            "cy": 207.4,
+            "conf": 0.848
+          },
+          {
+            "id": 4,
+            "label": "white plate",
+            "cx": 89.6,
+            "cy": 228.8,
+            "conf": 0.989
+          },
+          {
+            "id": 5,
+            "label": "cardboard box",
+            "cx": 320.5,
+            "cy": 331.0,
+            "conf": 0.801
+          }
+        ],
+        "gt_nearest_to_box": "green cube",
+        "got": [
+          {
+            "op": "pick",
+            "target": "green cube"
+          },
+          {
+            "op": "place",
+            "target": "blue bowl"
+          }
+        ],
+        "ok": true,
+        "qwen_meta": {
+          "raw_json": "{\"steps\":[{\"op\":\"pick\",\"target\":\"green cube\"},{\"op\":\"place\",\"target\":\"blue bowl\"}]}",
+          "rtt_ms": 2788.58,
+          "prompt_n": 118,
+          "cache_n": 269,
+          "predicted_n": 23,
+          "prompt_ms": 2004.49,
+          "predicted_ms": 757.88,
+          "predicted_per_second": 29.03
+        }
+      }
+    ]
+  },
+  "part3_coexistence_stress": {
+    "wall_s": 12.58,
+    "npu_requests": 40,
+    "npu_underruns_20hz": 0,
+    "npu_rtt_mean_ms": 120.1,
+    "npu_rtt_max_ms": 129.2,
+    "npu_yoloe_mean_ms": 35.08,
+    "npu_act_mean_ms": 70.43,
+    "llm_concurrent_ok": "6/6",
+    "llm_concurrent_rtt_mean_ms": 2095.24,
+    "board_telemetry": {
+      "raw": "               total        used        free      shared  buff/cache   available\n内存：       3899         678        1548          95        1673        3086\n交换：          0           0           0\n---PROCS---\nPID=2655 COMM=llama-server\nVmHWM:\t  512996 kB\nVmRSS:\t  512996 kB\nCpus_allowed_list:\t4-7\nPID=2436 COMM=policy_server_d\nVmHWM:\t  113192 kB\nVmRSS:\t  113192 kB\nCpus_allowed_list:\t0-7\n",
+      "procs": {
+        "llama-server": {
+          "pid": 2655,
+          "vmhwm_mb": 500.97,
+          "vmrss_mb": 500.97,
+          "cpus_allowed": "4-7"
+        },
+        "policy_server_d": {
+          "pid": 2436,
+          "vmhwm_mb": 110.54,
+          "vmrss_mb": 110.54,
+          "cpus_allowed": "0-7"
+        }
+      },
+      "mem_total_mb": 3899,
+      "mem_used_mb": 678,
+      "mem_free_mb": 1548,
+      "mem_avail_mb": 3086,
+      "swap_used_mb": 0
+    },
+    "combined_dual_plus_llm_vmhwm_mb": 611.51,
+    "system_mem_used_mb": 678,
+    "system_mem_avail_mb": 3086,
+    "swap_used_mb": 0
+  }
+}

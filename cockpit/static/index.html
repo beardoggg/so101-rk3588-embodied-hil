@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SO-ARM101 · RK3588 三模式具身 HIL 整合中控台</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #080c15;
+    --bg-panel: #0f1624;
+    --bg-card: #151f32;
+    --bg-input: #0b111e;
+    --border: rgba(148, 163, 184, 0.14);
+    --border-bright: rgba(56, 189, 248, 0.4);
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --text-muted: #64748b;
+    --cyan: #38bdf8;
+    --emerald: #10b981;
+    --violet: #a78bfa;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --accent: #10b981;
+    --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    --sans: "Inter", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 13px;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  /* ===== Top Mission Bar ===== */
+  .topbar {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    background: linear-gradient(180deg, #101829 0%, #0b101c 100%);
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .brand-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #0ea5e9, #10b981);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    color: #061018;
+    letter-spacing: -0.5px;
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.25);
+  }
+  .brand-title { font-weight: 700; font-size: 13px; letter-spacing: 0.2px; white-space: nowrap; }
+  .brand-sub { font-size: 10.5px; color: var(--text-dim); font-family: var(--mono); white-space: nowrap; }
+
+  /* Three-mode switcher */
+  .mode-tabs {
+    display: flex;
+    gap: 5px;
+    background: #090e18;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .mode-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-dim);
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .mode-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+  .mode-btn .m-title { font-weight: 700; font-size: 11.5px; font-family: var(--mono); white-space: nowrap; }
+  .mode-btn .m-sub { font-size: 10px; opacity: 0.8; margin-top: 1px; white-space: nowrap; }
+  .mode-btn.active[data-mode="smolvla"] {
+    background: rgba(167, 139, 250, 0.16);
+    border-color: rgba(167, 139, 250, 0.55);
+    color: #ddd6fe;
+  }
+  .mode-btn.active[data-mode="dual_act"] {
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.55);
+    color: #bae6fd;
+  }
+  .mode-btn.active[data-mode="dual_ik"] {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.55);
+    color: #a7f3d0;
+  }
+
+  /* Brain switch */
+  .brain-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #090e18;
+    padding: 4px 6px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+  }
+  .brain-box.disabled { opacity: 0.4; pointer-events: none; }
+  .brain-lbl { font-size: 11px; color: var(--text-muted); padding: 0 4px; font-weight: 600; white-space: nowrap; }
+  .brain-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-dim);
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+    white-space: nowrap;
+  }
+  .brain-btn.active {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: rgba(56, 189, 248, 0.5);
+    color: #e0f2fe;
+  }
+
+  /* Board link pill */
+  .board-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .status-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rose);
+    box-shadow: 0 0 8px var(--rose);
+  }
+  .dot.on { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+  .port-badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(148, 163, 184, 0.1);
+    color: var(--text-muted);
+    border: 1px solid transparent;
+  }
+  .port-badge.up {
+    background: rgba(16, 185, 129, 0.15);
+    color: #6ee7b7;
+    border-color: rgba(16, 185, 129, 0.4);
+  }
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.15s;
+    white-space: nowrap;
+  }
+  .mini-btn:hover { border-color: var(--cyan); color: #fff; }
+  .mini-btn.danger:hover { border-color: var(--rose); color: #fda4af; }
+
+  /* Switching banner */
+  .switch-banner {
+    display: none;
+    background: linear-gradient(90deg, rgba(56,189,248,0.18), rgba(16,185,129,0.18));
+    border-bottom: 1px solid rgba(56,189,248,0.35);
+    padding: 5px 16px;
+    font-size: 12px;
+    color: #bae6fd;
+    font-family: var(--mono);
+    text-align: center;
+  }
+  .switch-banner.show { display: block; }
+
+  /* ===== Main 3-Column Grid ===== */
+  .workspace {
+    height: calc(100vh - 58px);
+    display: grid;
+    grid-template-columns: 330px 1fr 370px;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+  }
+  .panel-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.015);
+    flex-shrink: 0;
+  }
+  .panel-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #cbd5e1;
+    text-transform: uppercase;
+  }
+  .badge {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--cyan);
+  }
+
+  /* ===== Left Column: Console ===== */
+  .console-body {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1;
+    min-height: 0;
+  }
+  .cmd-row {
+    display: flex;
+    gap: 6px;
+  }
+  .cmd-input {
+    flex: 1;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-family: var(--sans);
+    outline: none;
+    user-select: text;
+  }
+  .cmd-input:focus { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(56,189,248,0.15); }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    padding: 7px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: #1e2b42; border-color: rgba(148,163,184,0.35); }
+  .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .btn.primary:hover { background: #0369a1; }
+  .btn.stop { background: rgba(244, 63, 94, 0.18); border-color: rgba(244, 63, 94, 0.55); color: #fda4af; }
+  .btn.stop:hover { background: rgba(244, 63, 94, 0.32); }
+
+  .quick-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .quick-actions .btn { flex: 1; padding: 6px 8px; font-size: 11.5px; }
+
+  .sec-lbl {
+    font-size: 11px;
+    color: var(--text-dim);
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .preset-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .preset-btn {
+    border: 1px solid var(--border);
+    background: rgba(21, 31, 50, 0.75);
+    color: #cbd5e1;
+    padding: 6px 8px;
+    border-radius: 7px;
+    font-size: 11.5px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.14s;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .preset-btn:hover { border-color: var(--cyan); color: #fff; background: #1a2740; }
+  .preset-btn.wide { grid-column: span 2; }
+  .preset-btn.qwen { border-color: rgba(167, 139, 250, 0.32); color: #ddd6fe; }
+  .preset-btn.qwen:hover { border-color: var(--violet); background: rgba(167, 139, 250, 0.14); }
+
+  .seed-bar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--bg-input);
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .seed-input {
+    width: 68px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 4px 6px;
+    border-radius: 5px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    user-select: text;
+  }
+
+  /* Skill queue pipeline */
+  .queue-box {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 8px;
+    min-height: 54px;
+    max-height: 88px;
+    overflow-y: auto;
+  }
+  .queue-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .q-pill {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    padding: 3px 7px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-dim);
+  }
+  .q-pill.active { border-color: var(--cyan); background: rgba(56,189,248,0.18); color: #e0f2fe; }
+  .q-pill.done { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.15); color: #6ee7b7; }
+  .q-pill.timeout { border-color: rgba(244,63,94,0.5); background: rgba(244,63,94,0.18); color: #fda4af; }
+
+  /* Log box */
+  .log-box {
+    flex: 1;
+    min-height: 90px;
+    background: #060911;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.45;
+    overflow-y: auto;
+    user-select: text;
+  }
+  .log-line { margin-bottom: 2px; word-break: break-word; }
+  .log-ts { color: var(--text-muted); margin-right: 5px; }
+  .log-ok { color: #6ee7b7; }
+  .log-warn { color: #fcd34d; }
+  .log-err { color: #fda4af; }
+  .log-board { color: #7dd3fc; }
+  .log-info { color: #cbd5e1; }
+
+  /* ===== Center Column: 3D Viewport + Dual Cams ===== */
+  .center-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+  }
+  .viewport-panel {
+    flex: 1.45;
+    position: relative;
+    background: #05080f;
+  }
+  .viewport-wrap {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #11192a 0%, #060911 100%);
+  }
+  .viewport-wrap:active { cursor: grabbing; }
+  #img-3d {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .hud-tl, .hud-tr, .hud-bl, .hud-br {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+  }
+  .hud-tl { top: 10px; left: 10px; display: flex; gap: 6px; align-items: center; }
+  .hud-tr { top: 10px; right: 10px; display: flex; gap: 4px; pointer-events: auto; }
+  .hud-bl { bottom: 10px; left: 10px; }
+  .hud-br { bottom: 10px; right: 10px; }
+
+  .hud-chip {
+    background: rgba(8, 12, 21, 0.78);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #e2e8f0;
+  }
+  .cam-preset-btn {
+    background: rgba(8, 12, 21, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    color: #cbd5e1;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: 0.14s;
+  }
+  .cam-preset-btn:hover { border-color: var(--cyan); color: #fff; }
+
+  /* Dual Cameras Row */
+  .dual-cam-row {
+    flex: 0.9;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    min-height: 195px;
+  }
+  .cam-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .cam-body {
+    flex: 1;
+    position: relative;
+    background: #060911;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+  }
+  .cam-body img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .cam-overlay-bar {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    right: 6px;
+    background: rgba(8, 12, 21, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ===== Right Column: RK3588 Telemetry & ECharts ===== */
+  .tel-body {
+    padding: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+  }
+  .kpi-label { font-size: 10.5px; color: var(--text-dim); margin-bottom: 3px; }
+  .kpi-val { font-family: var(--mono); font-size: 16px; font-weight: 700; color: #f8fafc; }
+  .kpi-sub { font-family: var(--mono); font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+  .chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 9px 4px 9px;
+    display: flex;
+    flex-direction: column;
+  }
+  .chart-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-bottom: 3px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .chart-box { width: 100%; height: 122px; }
+  .chart-box.sm { height: 106px; }
+
+  .lat-bar {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+  .lat-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 5px;
+  }
+  .lat-chip {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    padding: 3px 7px;
+    border-radius: 5px;
+    font-size: 10.5px;
+  }
+  .lat-chip span { color: var(--cyan); font-weight: 700; }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.22); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+  <!-- ===== TOP MISSION BAR ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">SO1</div>
+      <div>
+        <div class="brand-title">SO-ARM101 具身 HIL 中控台</div>
+        <div class="brand-sub">RK3588 4GB · 20Hz Ethernet</div>
+      </div>
+    </div>
+
+    <div class="mode-tabs" id="mode-tabs">
+      <button class="mode-btn" data-mode="smolvla" onclick="switchMode('smolvla')">
+        <span class="m-title">E2E-VLA · SmolVLA</span>
+        <span class="m-sub">端到端单体 VLA</span>
+      </button>
+      <button class="mode-btn" data-mode="dual_act" onclick="switchMode('dual_act')">
+        <span class="m-title">DualSys · VP-ACT</span>
+        <span class="m-sub">双系统 · 视觉提示 ACT 小脑</span>
+      </button>
+      <button class="mode-btn active" data-mode="dual_ik" onclick="switchMode('dual_ik')">
+        <span class="m-title">DualSys · Geo-IK</span>
+        <span class="m-sub">双系统 · 几何反投影 IK 小脑</span>
+      </button>
+    </div>
+
+    <div class="brain-box" id="brain-box" title="System 2A 慢脑切换（仅 DualSys 模式生效）">
+      <span class="brain-lbl">S2A 大脑</span>
+      <button class="brain-btn active" id="brain-rule" onclick="switchBrain('rule')">Rule &lt;0.2ms</button>
+      <button class="brain-btn" id="brain-qwen3" onclick="switchBrain('qwen3')">Qwen3-0.6B (A76)</button>
+    </div>
+
+    <div class="board-ctrl">
+      <div class="status-pill">
+        <span class="dot" id="board-dot"></span>
+        <span id="board-ip-txt">192.168.66.2</span>
+        <span class="port-badge" id="p-5560">:5560</span>
+        <span class="port-badge" id="p-5561">:5561</span>
+        <span class="port-badge" id="p-8081">:8081</span>
+      </div>
+      <button class="mini-btn" onclick="doControl('board_start')" title="按当前模式互斥拉起 RK3588 服务">拉起板端</button>
+      <button class="mini-btn danger" onclick="doControl('board_stop_all')" title="停止板端全部推理服务释放内存">停机释放</button>
+    </div>
+  </header>
+
+  <div class="switch-banner" id="switch-banner">正在执行 RK3588 防 OOM 互斥切换...</div>
+
+  <!-- ===== 3-COLUMN WORKSPACE ===== -->
+  <main class="workspace">
+
+    <!-- LEFT: COMMAND & SKILL CONSOLE -->
+    <section class="panel">
+      <div class="panel-hdr">
+        <span class="panel-title">指令与技能控制台</span>
+        <span class="badge" id="busy-badge">IDLE</span>
+      </div>
+      <div class="console-body">
+        <div class="cmd-row">
+          <input id="cmd-input" class="cmd-input" type="text" placeholder="输入中/英文指令（回车执行）..." value="把红方块放到白盘子里" />
+          <button class="btn primary" onclick="sendCmd()">▶ 执行</button>
+        </div>
+
+        <div class="quick-actions">
+          <button class="btn" onclick="sendPreset('go home')">⌂ 确定性归位</button>
+          <button class="btn stop" onclick="doControl('stop')">■ 急停 Stop</button>
+        </div>
+
+        <div class="sec-lbl">
+          <span id="preset-title">一键组合指令（全无序桌面）</span>
+          <span id="mask-toggle-wrap" style="font-weight:400;">
+            <label style="cursor:pointer;margin-right:6px;"><input type="radio" name="mm" value="yoloe" checked onchange="doControl('mask_mode','yoloe')"> YOLOE</label>
+            <label style="cursor:pointer;"><input type="radio" name="mm" value="gt" onchange="doControl('mask_mode','gt')"> GT</label>
+          </span>
+        </div>
+
+        <div class="preset-grid" id="preset-grid"></div>
+
+        <div class="seed-bar">
+          <button class="mini-btn" onclick="doControl('reset')">复位</button>
+          <button class="mini-btn" onclick="nextSeed()">换布局</button>
+          <span style="color:var(--text-muted);font-size:11px;margin-left:auto;">Seed</span>
+          <input id="seed-input" class="seed-input" type="number" value="20001" />
+          <button class="mini-btn" onclick="jumpSeed()">跳转</button>
+        </div>
+
+        <div class="sec-lbl">
+          <span>System 2A 技能队列 / 解析状态</span>
+          <span id="qwen-stat" style="font-family:var(--mono);font-size:10px;color:var(--violet);"></span>
+        </div>
+        <div class="queue-box">
+          <div class="queue-pills" id="queue-pills">
+            <span style="color:var(--text-muted);font-size:11px;">等待指令下发...</span>
+          </div>
+        </div>
+
+        <div class="sec-lbl">
+          <span>实时闭环与板端日志</span>
+          <span id="req-count" style="font-family:var(--mono);font-size:10px;color:var(--text-muted);">Reqs: 0</span>
+        </div>
+        <div class="log-box" id="log-box"></div>
+      </div>
+    </section>
+
+    <!-- CENTER: 3D VIEWPORT + DUAL CAMERAS -->
+    <section class="center-col">
+      <div class="panel viewport-panel">
+        <div class="viewport-wrap" id="viewport-3d">
+          <img id="img-3d" alt="MuJoCo 3D Viewport" />
+
+          <div class="hud-tl">
+            <div class="hud-chip" id="hud-mode">DualSys · Geo-IK</div>
+            <div class="hud-chip" id="hud-xml" style="color:var(--text-dim);">v2 Textured XML</div>
+            <div class="hud-chip" id="hud-fps" style="color:#6ee7b7;">-- FPS</div>
+          </div>
+
+          <div class="hud-tr">
+            <button class="cam-preset-btn" onclick="camPreset('default')">3/4俯视</button>
+            <button class="cam-preset-btn" onclick="camPreset('front')">正面</button>
+            <button class="cam-preset-btn" onclick="camPreset('side')">侧面</button>
+            <button class="cam-preset-btn" onclick="camPreset('top')">顶视</button>
+            <button class="cam-preset-btn" onclick="camPreset('closeup')">特写</button>
+          </div>
+
+          <div class="hud-bl">
+            <div class="hud-chip" id="hud-ee">EE: (0.000, 0.000, 0.000) m | Grip: 0.55 rad</div>
+          </div>
+          <div class="hud-br">
+            <div class="hud-chip" style="color:var(--text-muted);">左键旋转 · 右键平移 · 滚轮缩放</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dual-cam-row">
+        <div class="cam-card">
+          <div class="panel-hdr" style="padding:6px 10px;">
+            <span class="panel-title">top_cam · 全局俯视 &amp; YOLOE Mask</span>
+            <span class="badge" id="top-mask-badge">SAVPE 3-shot</span>
+          </div>
+          <div class="cam-body">
+            <img id="img-top" alt="top_cam" />
+            <div class="cam-overlay-bar">
+              <span id="top-src">src: -</span>
+              <span id="top-supp">support: -</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cam-card">
+          <div class="panel-hdr" style="padding:6px 10px;">
+            <span class="panel-title">wrist_cam · 腕部第一视角</span>
+            <span class="badge" style="color:#a7f3d0;background:rgba(16,185,129,0.14);">512×512</span>
+          </div>
+          <div class="cam-body">
+            <img id="img-wrist" alt="wrist_cam" />
+            <div class="cam-overlay-bar">
+              <span id="joint-readout">J1..J6: --</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: RK3588 REAL-TIME HARDWARE MONITOR -->
+    <section class="panel">
+      <div class="panel-hdr">
+        <span class="panel-title">RK3588 实机硬件与推理监控</span>
+        <span class="badge" id="npu-freq-badge">NPU -- MHz</span>
+      </div>
+      <div class="tel-body">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">端到端控制 RTT</div>
+            <div class="kpi-val" id="kpi-rtt">-- ms</div>
+            <div class="kpi-sub" id="kpi-underrun">20Hz 欠载: 0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">RK3588 整机内存</div>
+            <div class="kpi-val" id="kpi-mem">-- MB</div>
+            <div class="kpi-sub" id="kpi-swap">Swap: 0 MB / 3900 MB</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">SoC / NPU 结温</div>
+            <div class="kpi-val" id="kpi-temp">-- °C</div>
+            <div class="kpi-sub" id="kpi-temp-sub">BigCore: -- °C | GPU: -- °C</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">板载功耗 / CPU 频率</div>
+            <div class="kpi-val" style="font-size:14px;color:var(--text-dim);">N/A</div>
+            <div class="kpi-sub" id="kpi-freq">A76: -- MHz | A55: -- MHz</div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">
+            <span>CPU &amp; NPU 实时占空比 (%)</span>
+            <span id="cpu-now-txt" style="font-family:var(--mono);color:var(--cyan);">--%</span>
+          </div>
+          <div id="chart-load" class="chart-box"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">
+            <span>片上多路温度曲线 (°C)</span>
+            <span style="font-family:var(--mono);color:var(--text-muted);font-size:10px;">thermal_zone0..6</span>
+          </div>
+          <div id="chart-temp" class="chart-box sm"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">
+            <span>4 GB 内存与板端进程 VmRSS / VmHWM (MB)</span>
+            <span style="font-family:var(--mono);color:#6ee7b7;font-size:10px;">swap=0</span>
+          </div>
+          <div id="chart-mem" class="chart-box sm"></div>
+        </div>
+
+        <div class="lat-bar">
+          <div style="color:var(--text-dim);font-size:11px;font-weight:600;">单步推理耗时拆解</div>
+          <div class="lat-items" id="lat-items">
+            <div class="lat-chip">YOLOE: <span>--</span> ms</div>
+            <div class="lat-chip">ACT: <span>--</span> ms</div>
+            <div class="lat-chip">Geo-IK: <span>--</span> ms</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+let currentMode = "dual_ik";
+let currentBrain = "rule";
+let currentSeed = 20001;
+let lastLogSeq = 0;
+
+// ===== Presets per Mode =====
+const DUAL_PRESETS = [
+  { label: "红块 → 蓝碗", text: "把红方块放到蓝碗里" },
+  { label: "绿块 → 白盘", text: "把绿方块放到白盘子里" },
+  { label: "黄块 → 纸箱", text: "把黄方块放到纸箱上" },
+  { label: "红块 → 桌面", text: "把红方块放到桌子上" },
+  { label: "★ 不回Home连续抓3块", text: "把红方块放到蓝碗里，然后把绿方块放到白盘子里，再把黄方块放到纸箱上", wide: true },
+  { label: "↻ 白盘 → 纸箱二次转移", text: "把红方块放到白盘子里，然后把白盘子里的红方块放到纸箱上", wide: true },
+  { label: "🧠 空间推理: 离纸箱最近 → 蓝碗", text: "把离纸箱最近的方块放进蓝碗", wide: true, qwen: true },
+  { label: "🧠 空间推理: 最左方块 → 白盘", text: "把最左边的方块放到白盘里", wide: true, qwen: true },
+];
+
+const SMOL_PRESETS = [
+  { label: "T0: 红块 → 蓝托盘 (90%)", text: "pick the red cube and place it into the blue tray", wide: true },
+  { label: "T1: 绿块 → 纸箱顶 (100%)", text: "pick the green cube and place it on top of the box", wide: true },
+  { label: "T2: 黄块 → 灰托盘 (60%)", text: "pick the yellow cube and place it into the gray tray", wide: true },
+];
+
+function renderPresets(mode) {
+  const grid = document.getElementById("preset-grid");
+  const title = document.getElementById("preset-title");
+  const maskWrap = document.getElementById("mask-toggle-wrap");
+  const list = mode === "smolvla" ? SMOL_PRESETS : DUAL_PRESETS;
+  title.textContent = mode === "smolvla" ? "SmolVLA 原生配对任务（纯色场景）" : "一键自由组合 & 空间推理（无序纹理桌面）";
+  maskWrap.style.display = mode === "smolvla" ? "none" : "inline";
+  grid.innerHTML = "";
+  list.forEach(p => {
+    const b = document.createElement("button");
+    b.className = "preset-btn" + (p.wide ? " wide" : "") + (p.qwen ? " qwen" : "");
+    b.textContent = p.label;
+    b.onclick = () => sendPreset(p.text);
+    grid.appendChild(b);
+  });
+}
+renderPresets(currentMode);
+
+// ===== REST helpers =====
+async function postJson(url, body) {
+  try {
+    await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  } catch (e) { console.error(e); }
+}
+
+function switchMode(mode) {
+  postJson("/api/mode", { mode });
+}
+function switchBrain(brain) {
+  postJson("/api/brain", { brain });
+}
+function sendCmd() {
+  const inp = document.getElementById("cmd-input");
+  const txt = inp.value.trim();
+  if (txt) postJson("/api/command", { text: txt });
+}
+function sendPreset(txt) {
+  document.getElementById("cmd-input").value = txt;
+  postJson("/api/command", { text: txt });
+}
+function doControl(action, value = null) {
+  postJson("/api/control", { action, value });
+}
+function nextSeed() {
+  const s = Number(document.getElementById("seed-input").value || currentSeed) + 1;
+  document.getElementById("seed-input").value = s;
+  doControl("seed", s);
+}
+function jumpSeed() {
+  const s = Number(document.getElementById("seed-input").value);
+  if (!Number.isNaN(s)) doControl("seed", s);
+}
+document.getElementById("cmd-input").addEventListener("keydown", e => {
+  if (e.key === "Enter") sendCmd();
+});
+
+// ===== WebSocket: 3D Video & Interactive Mouse Orbit/Pan/Zoom =====
+let wsVideo = null;
+function connectVideoWS() {
+  const proto = location.protocol === "https:" ? "wss" : "ws";
+  wsVideo = new WebSocket(`${proto}://${location.host}/ws/video`);
+  wsVideo.onmessage = ev => {
+    const fr = JSON.parse(ev.data);
+    if (fr.main_3d) document.getElementById("img-3d").src = "data:image/jpeg;base64," + fr.main_3d;
+    if (fr.top_cam) document.getElementById("img-top").src = "data:image/jpeg;base64," + fr.top_cam;
+    if (fr.wrist_cam) document.getElementById("img-wrist").src = "data:image/jpeg;base64," + fr.wrist_cam;
+    document.getElementById("hud-fps").textContent = `${Number(fr.fps || 0).toFixed(1)} FPS`;
+    if (fr.hud && fr.hud.ee) {
+      const e = fr.hud.ee;
+      document.getElementById("hud-ee").textContent =
+        `EE: (${e[0].toFixed(3)}, ${e[1].toFixed(3)}, ${e[2].toFixed(3)}) m | Grip: ${Number(fr.hud.grip || 0).toFixed(2)} rad`;
+      if (fr.hud.qpos) {
+        document.getElementById("joint-readout").textContent =
+          "J1..J6: " + fr.hud.qpos.map(v => Number(v).toFixed(2)).join("  ");
+      }
+    }
+  };
+  wsVideo.onclose = () => setTimeout(connectVideoWS, 1500);
+}
+connectVideoWS();
+
+function sendCam(payload) {
+  if (wsVideo && wsVideo.readyState === WebSocket.OPEN) {
+    wsVideo.send(JSON.stringify({ type: "cam", ...payload }));
+  }
+}
+function camPreset(preset) {
+  sendCam({ action: "preset", preset });
+}
+
+// Mouse drag on 3D viewport
+const vp = document.getElementById("viewport-3d");
+let dragMode = null, lastX = 0, lastY = 0;
+vp.addEventListener("contextmenu", e => e.preventDefault());
+vp.addEventListener("mousedown", e => {
+  if (e.target.tagName === "BUTTON") return;
+  dragMode = (e.button === 2 || e.shiftKey) ? "pan" : "orbit";
+  lastX = e.clientX;
+  lastY = e.clientY;
+});
+window.addEventListener("mouseup", () => { dragMode = null; });
+window.addEventListener("mousemove", e => {
+  if (!dragMode) return;
+  const dx = e.clientX - lastX;
+  const dy = e.clientY - lastY;
+  lastX = e.clientX;
+  lastY = e.clientY;
+  sendCam({ action: dragMode, dx, dy });
+});
+vp.addEventListener("wheel", e => {
+  e.preventDefault();
+  sendCam({ action: "zoom", dy: e.deltaY });
+}, { passive: false });
+vp.addEventListener("dblclick", () => camPreset("default"));
+
+// ===== ECharts Initialization =====
+const MAX_PTS = 40;
+const tLabels = Array(MAX_PTS).fill("");
+const histA76 = Array(MAX_PTS).fill(0);
+const histA55 = Array(MAX_PTS).fill(0);
+const histNpu = Array(MAX_PTS).fill(0);
+const histTempSoc = Array(MAX_PTS).fill(0);
+const histTempBig = Array(MAX_PTS).fill(0);
+const histTempNpu = Array(MAX_PTS).fill(0);
+
+const hasECharts = typeof echarts !== "undefined";
+const chartLoad = hasECharts ? echarts.init(document.getElementById("chart-load")) : null;
+const chartTemp = hasECharts ? echarts.init(document.getElementById("chart-temp")) : null;
+const chartMem = hasECharts ? echarts.init(document.getElementById("chart-mem")) : null;
+
+const baseGrid = { top: 22, right: 10, bottom: 18, left: 34 };
+const axisStyle = {
+  axisLine: { lineStyle: { color: "rgba(148,163,184,0.2)" } },
+  axisLabel: { color: "#94a3b8", fontSize: 10, fontFamily: "Consolas, monospace" },
+  splitLine: { lineStyle: { color: "rgba(148,163,184,0.08)" } },
+};
+
+const chartTooltip = {
+  trigger: "axis",
+  backgroundColor: "rgba(15,23,42,0.92)",
+  borderColor: "rgba(148,163,184,0.3)",
+  textStyle: { color: "#f8fafc", fontSize: 11, fontFamily: "Consolas, monospace" },
+};
+const legendStyle = {
+  top: 0,
+  right: 4,
+  icon: "roundRect",
+  itemWidth: 10,
+  itemHeight: 6,
+  itemGap: 10,
+  textStyle: { color: "#e2e8f0", fontSize: 10.5 },
+};
+
+if (chartLoad) {
+  chartLoad.setOption({
+    animation: false,
+    color: ["#38bdf8", "#cbd5e1", "#10b981"],
+    tooltip: { ...chartTooltip, valueFormatter: v => `${Number(v).toFixed(1)}%` },
+    grid: baseGrid,
+    legend: legendStyle,
+    xAxis: { type: "category", data: tLabels, ...axisStyle, axisLabel: { show: false } },
+    yAxis: { type: "value", min: 0, max: 100, ...axisStyle },
+    series: [
+      { name: "A76大核", type: "line", smooth: true, showSymbol: false, itemStyle: { color: "#38bdf8" }, lineStyle: { width: 2, color: "#38bdf8" }, areaStyle: { color: "rgba(56,189,248,0.12)" }, data: histA76 },
+      { name: "A55小核", type: "line", smooth: true, showSymbol: false, itemStyle: { color: "#cbd5e1" }, lineStyle: { width: 1.5, color: "#cbd5e1", type: "dashed" }, data: histA55 },
+      { name: "NPU占空比", type: "line", smooth: true, showSymbol: false, itemStyle: { color: "#10b981" }, lineStyle: { width: 2, color: "#10b981" }, areaStyle: { color: "rgba(16,185,129,0.10)" }, data: histNpu },
+    ],
+  });
+}
+
+if (chartTemp) {
+  chartTemp.setOption({
+    animation: false,
+    color: ["#f59e0b", "#f43f5e", "#a78bfa"],
+    tooltip: { ...chartTooltip, valueFormatter: v => `${Number(v).toFixed(1)} °C` },
+    grid: baseGrid,
+    legend: legendStyle,
+    xAxis: { type: "category", data: tLabels, ...axisStyle, axisLabel: { show: false } },
+    yAxis: { type: "value", min: 20, max: 85, ...axisStyle },
+    series: [
+      { name: "SoC", type: "line", smooth: true, showSymbol: false, itemStyle: { color: "#f59e0b" }, lineStyle: { width: 1.8, color: "#f59e0b" }, data: histTempSoc },
+      { name: "BigCore", type: "line", smooth: true, showSymbol: false, itemStyle: { color: "#f43f5e" }, lineStyle: { width: 1.8, color: "#f43f5e" }, data: histTempBig },
+      { name: "NPU", type: "line", smooth: true, showSymbol: false, itemStyle: { color: "#a78bfa" }, lineStyle: { width: 1.8, color: "#a78bfa" }, data: histTempNpu },
+    ],
+  });
+}
+
+if (chartMem) {
+  chartMem.setOption({
+    animation: false,
+    color: ["#38bdf8", "#a78bfa"],
+    tooltip: { ...chartTooltip, trigger: "axis", axisPointer: { type: "shadow" }, valueFormatter: v => `${Number(v).toFixed(1)} MB` },
+    grid: { top: 20, right: 12, bottom: 20, left: 40 },
+    legend: legendStyle,
+    xAxis: { type: "category", data: ["整机已用", "DualVLA", "Qwen3", "SmolVLA"], ...axisStyle },
+    yAxis: { type: "value", min: 0, max: 2000, ...axisStyle },
+    series: [
+      { name: "RSS", type: "bar", barWidth: 12, itemStyle: { color: "#38bdf8", borderRadius: [3,3,0,0] }, data: [0,0,0,0] },
+      { name: "HWM", type: "bar", barWidth: 12, itemStyle: { color: "#a78bfa", borderRadius: [3,3,0,0] }, data: [0,0,0,0] },
+    ],
+  });
+}
+
+window.addEventListener("resize", () => {
+  chartLoad && chartLoad.resize();
+  chartTemp && chartTemp.resize();
+  chartMem && chartMem.resize();
+});
+
+// ===== WebSocket: Telemetry & State Sync =====
+function connectTelWS() {
+  const proto = location.protocol === "https:" ? "wss" : "ws";
+  const ws = new WebSocket(`${proto}://${location.host}/ws/telemetry`);
+  ws.onmessage = ev => {
+    const payload = JSON.parse(ev.data);
+    updateUI(payload.sim, payload.board);
+  };
+  ws.onclose = () => setTimeout(connectTelWS, 1500);
+}
+connectTelWS();
+
+function updateUI(sim, board) {
+  // 1. Mode & Brain highlight
+  if (sim.mode !== currentMode) {
+    currentMode = sim.mode;
+    renderPresets(currentMode);
+  }
+  currentBrain = sim.brain;
+  document.querySelectorAll(".mode-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.mode === sim.mode);
+  });
+  const brainBox = document.getElementById("brain-box");
+  brainBox.classList.toggle("disabled", sim.mode === "smolvla");
+  document.getElementById("brain-rule").classList.toggle("active", sim.brain === "rule");
+  document.getElementById("brain-qwen3").classList.toggle("active", sim.brain === "qwen3");
+
+  // Seed sync if not actively editing
+  const seedInp = document.getElementById("seed-input");
+  if (document.activeElement !== seedInp && Number(seedInp.value) !== sim.seed) {
+    seedInp.value = sim.seed;
+  }
+  currentSeed = sim.seed;
+
+  // HUD & Badges
+  const mm = sim.modes[sim.mode] || {};
+  document.getElementById("hud-mode").textContent = mm.title || sim.mode;
+  document.getElementById("hud-xml").textContent = mm.xml_label || "";
+  document.getElementById("busy-badge").textContent = sim.busy_status || "IDLE";
+
+  // Top cam overlay status
+  const inf = sim.inference || {};
+  document.getElementById("top-src").textContent =
+    sim.mode === "smolvla"
+      ? `Task T${sim.smolvla_status.task_id} | Step ${sim.smolvla_status.step}/${sim.smolvla_status.max_steps}`
+      : `src: ${inf.mask_source || "-"} | conf=${Number(inf.yoloe_conf || 0).toFixed(2)}`;
+  document.getElementById("top-supp").textContent =
+    sim.mode === "smolvla"
+      ? `Chunk #${sim.smolvla_status.chunk_idx}`
+      : `support: ${inf.support_container || "-"}`;
+
+  // Skill Queue Pipeline
+  const qWrap = document.getElementById("queue-pills");
+  if (sim.mode === "smolvla") {
+    const st = sim.smolvla_status;
+    qWrap.innerHTML = `<span class="q-pill ${st.success ? 'done' : 'active'}">T${st.task_id}: ${st.task_text} (${st.step}/200)</span>`;
+    document.getElementById("qwen-stat").textContent = "E2E Monolithic";
+  } else if (sim.skill_queue && sim.skill_queue.length > 0) {
+    qWrap.innerHTML = sim.skill_queue.map((s, idx) =>
+      `<span class="q-pill ${s.status}">${idx + 1}. ${s.op}${s.target ? "(" + s.target + ")" : ""}</span>`
+    ).join("");
+    document.getElementById("qwen-stat").textContent =
+      sim.brain === "qwen3" && sim.qwen_last
+        ? `Qwen3: ${sim.qwen_last.rtt_ms}ms · ${sim.qwen_last.predicted_per_second} tok/s`
+        : "Rule <0.2ms";
+  } else {
+    qWrap.innerHTML = `<span style="color:var(--text-muted);font-size:11px;">队列空闲，等待中/英文指令...</span>`;
+    document.getElementById("qwen-stat").textContent = sim.brain === "qwen3" ? "Qwen3 Ready" : "Rule Ready";
+  }
+
+  // Logs (incremental append)
+  const logBox = document.getElementById("log-box");
+  const logs = sim.logs || [];
+  let added = false;
+  for (const item of logs) {
+    if (item.seq > lastLogSeq) {
+      lastLogSeq = item.seq;
+      const div = document.createElement("div");
+      div.className = "log-line log-" + (item.level || "info");
+      div.innerHTML = `<span class="log-ts">${item.ts}</span>${escapeHtml(item.msg)}`;
+      logBox.appendChild(div);
+      added = true;
+    }
+  }
+  if (added) {
+    while (logBox.children.length > 100) logBox.removeChild(logBox.firstChild);
+    logBox.scrollTop = logBox.scrollHeight;
+  }
+  document.getElementById("req-count").textContent = `Reqs: ${inf.total_reqs || 0}`;
+
+  // 2. Board Status & Telemetry
+  document.getElementById("board-dot").classList.toggle("on", !!board.online);
+  document.getElementById("p-5560").classList.toggle("up", !!(board.ports && board.ports.dual_vla_5560));
+  document.getElementById("p-5561").classList.toggle("up", !!(board.ports && board.ports.smolvla_5561));
+  document.getElementById("p-8081").classList.toggle("up", !!(board.ports && board.ports.qwen3_8081));
+
+  const swBanner = document.getElementById("switch-banner");
+  swBanner.classList.toggle("show", !!board.switching);
+  if (board.switching) swBanner.textContent = board.switch_msg || "正在切换 RK3588 板端服务...";
+
+  document.getElementById("npu-freq-badge").textContent = `NPU ${board.npu_freq_mhz || 0} MHz`;
+  document.getElementById("kpi-rtt").textContent = `${Number(inf.rtt_ms || 0).toFixed(1)} ms`;
+  document.getElementById("kpi-underrun").textContent = `20Hz 欠载: ${inf.underruns || 0}`;
+
+  const usedMb = Number(board.mem_used_mb || 0);
+  const totMb = Number(board.mem_total_mb || 3900);
+  document.getElementById("kpi-mem").textContent = `${usedMb.toFixed(0)} MB`;
+  document.getElementById("kpi-swap").textContent = `Swap: ${Number(board.swap_used_mb || 0).toFixed(0)} MB / ${totMb.toFixed(0)} MB`;
+
+  const tc = board.temps_c || {};
+  document.getElementById("kpi-temp").textContent = `${Number(tc.soc || 0).toFixed(1)} / ${Number(tc.npu || 0).toFixed(1)} °C`;
+  document.getElementById("kpi-temp-sub").textContent = `BigCore: ${Number(tc.bigcore0 || 0).toFixed(1)}°C | GPU: ${Number(tc.gpu || 0).toFixed(1)}°C`;
+  document.getElementById("kpi-freq").textContent = `A76: ${board.cpu_a76_mhz || 0}MHz | A55: ${board.cpu_a55_mhz || 0}MHz`;
+  const npuDuty = Number(inf.npu_duty_pct || 0);
+  document.getElementById("cpu-now-txt").textContent = `A76 ${board.cpu_a76_pct || 0}% · NPU ${npuDuty.toFixed(1)}%`;
+
+  // Latency Breakdown Bar
+  const latWrap = document.getElementById("lat-items");
+  if (sim.mode === "smolvla") {
+    latWrap.innerHTML = `
+      <div class="lat-chip">Vision: <span>${Number(inf.vision_ms||0).toFixed(0)}</span> ms</div>
+      <div class="lat-chip">Prefix: <span>${Number(inf.prefix_ms||0).toFixed(0)}</span> ms</div>
+      <div class="lat-chip">Expert(×5): <span>${Number(inf.expert_ms||0).toFixed(0)}</span> ms</div>
+    `;
+  } else {
+    latWrap.innerHTML = `
+      <div class="lat-chip">YOLOE: <span>${Number(inf.yoloe_ms||0).toFixed(1)}</span> ms</div>
+      <div class="lat-chip">ACT: <span>${Number(inf.act_ms||0).toFixed(1)}</span> ms</div>
+      <div class="lat-chip">Geo-IK: <span>${Number(inf.ik_ms||0).toFixed(1)}</span> ms</div>
+      <div class="lat-chip">Qwen3: <span>${Number(inf.qwen_ms||0).toFixed(0)}</span> ms</div>
+    `;
+  }
+
+  // Rolling ECharts update
+  const nowStr = new Date().toLocaleTimeString("zh-CN", { hour12: false });
+  tLabels.push(nowStr); tLabels.shift();
+  histA76.push(board.cpu_a76_pct || 0); histA76.shift();
+  histA55.push(board.cpu_a55_pct || 0); histA55.shift();
+  histNpu.push(npuDuty); histNpu.shift();
+  histTempSoc.push(tc.soc || 0); histTempSoc.shift();
+  histTempBig.push(tc.bigcore0 || 0); histTempBig.shift();
+  histTempNpu.push(tc.npu || 0); histTempNpu.shift();
+
+  if (chartLoad) {
+    chartLoad.setOption({ xAxis: { data: tLabels }, series: [{ data: histA76 }, { data: histA55 }, { data: histNpu }] });
+  }
+  if (chartTemp) {
+    chartTemp.setOption({ xAxis: { data: tLabels }, series: [{ data: histTempSoc }, { data: histTempBig }, { data: histTempNpu }] });
+  }
+  if (chartMem) {
+    const procs = board.procs || {};
+    const dProc = procs["policy_server_d"] || { rss_mb: 0, hwm_mb: 0 };
+    const lProc = procs["llama-server"] || { rss_mb: 0, hwm_mb: 0 };
+    const sProc = procs["policy_server_s"] || { rss_mb: 0, hwm_mb: 0 };
+    chartMem.setOption({
+      series: [
+        { data: [usedMb, dProc.rss_mb, lProc.rss_mb, sProc.rss_mb] },
+        { data: [usedMb, dProc.hwm_mb, lProc.hwm_mb, sProc.hwm_mb] },
+      ],
+    });
+  }
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+</script>
+</body>
+</html>

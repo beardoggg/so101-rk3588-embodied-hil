@@ -1,0 +1,10 @@
+root       ::= "{\"steps\":[" plan "]}"
+plan       ::= stop-step | home-step | move-chain
+move-chain ::= move-pair ("," move-pair)* ("," home-step)?
+move-pair  ::= pick-step "," place-step
+pick-step  ::= "{\"op\":\"pick\",\"target\":" cube-label "}"
+place-step ::= "{\"op\":\"place\",\"target\":" dest-label "}"
+home-step  ::= "{\"op\":\"home\"}"
+stop-step  ::= "{\"op\":\"stop\"}"
+cube-label ::= "\"red cube\"" | "\"green cube\"" | "\"yellow cube\""
+dest-label ::= "\"blue bowl\"" | "\"white plate\"" | "\"cardboard box\"" | "\"table\""

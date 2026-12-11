@@ -1,0 +1,382 @@
+{
+  "board": "RK3588 (192.168.66.2:5561)",
+  "checkpoint": "checkpoints/so101_smolvla_450_paired_20k",
+  "precision": "all_fp16_3core_pinned",
+  "num_steps": 5,
+  "replan_steps": 50,
+  "chunk_budget_ms_at_20hz": 2500.0,
+  "episodes_total": 30,
+  "success_count": 25,
+  "overall_success_rate_pct": 83.3,
+  "switch_all3_ok": 6,
+  "switch_layouts_tested": 10,
+  "per_task": {
+    "0": {
+      "task": "pick the red cube and place it into the blue tray",
+      "ok": 9,
+      "total": 10,
+      "success_rate_pct": 90.0
+    },
+    "1": {
+      "task": "pick the green cube and place it on top of the box",
+      "ok": 10,
+      "total": 10,
+      "success_rate_pct": 100.0
+    },
+    "2": {
+      "task": "pick the yellow cube and place it into the gray tray",
+      "ok": 6,
+      "total": 10,
+      "success_rate_pct": 60.0
+    }
+  },
+  "timing": {
+    "chunks_total": 85,
+    "decode_mean_ms": 9.24,
+    "vision_2cam_mean_ms": 1269.08,
+    "prefix_mean_ms": 359.24,
+    "expert_mean_ms": 763.57,
+    "server_total_mean_ms": 2401.5,
+    "rtt_mean_ms": 2406.82,
+    "rtt_p95_ms": 2422.31,
+    "rtt_max_ms": 2461.48,
+    "underrun_20hz_count": 0
+  },
+  "memory": {
+    "peak_rss_mb": 1175.62,
+    "peak_vmhwm_mb": 1182.35
+  },
+  "elapsed_s": 217.2,
+  "episodes": [
+    {
+      "episode_id": 0,
+      "seed": 9000,
+      "task_id": 0,
+      "task": "pick the red cube and place it into the blue tray",
+      "success": true,
+      "success_at_step": 121,
+      "num_chunks": 3,
+      "mean_rtt_ms": 2425.61,
+      "video": "c:\\Users\\kenny\\Desktop\\work\\gemini_202612\\so101_vla_hil\\smolvla_v4_rknn\\eval_videos\\rk3588_ns5_seed9000_task0.mp4"
+    },
+    {
+      "episode_id": 1,
+      "seed": 9000,
+      "task_id": 1,
+      "task": "pick the green cube and place it on top of the box",
+      "success": true,
+      "success_at_step": 97,
+      "num_chunks": 2,
+      "mean_rtt_ms": 2415.33,
+      "video": "c:\\Users\\kenny\\Desktop\\work\\gemini_202612\\so101_vla_hil\\smolvla_v4_rknn\\eval_videos\\rk3588_ns5_seed9000_task1.mp4"
+    },
+    {
+      "episode_id": 2,
+      "seed": 9000,
+      "task_id": 2,
+      "task": "pick the yellow cube and place it into the gray tray",
+      "success": false,
+      "success_at_step": null,
+      "num_chunks": 4,
+      "mean_rtt_ms": 2409.08,
+      "video": "c:\\Users\\kenny\\Desktop\\work\\gemini_202612\\so101_vla_hil\\smolvla_v4_rknn\\eval_videos\\rk3588_ns5_seed9000_task2.mp4"
+    },
+    {
+      "episode_id": 3,
+      "seed": 9001,
+      "task_id": 0,
+      "task": "pick the red cube and place it into the blue tray",
+      "success": true,
+      "success_at_step": 127,
+      "num_chunks": 3,
+      "mean_rtt_ms": 2407.61,
+      "video": ""
+    },
+    {
+      "episode_id": 4,
+      "seed": 9001,
+      "task_id": 1,
+      "task": "pick the green cube and place it on top of the box",
+      "success": true,
+      "success_at_step": 97,
+      "num_chunks": 2,
+      "mean_rtt_ms": 2408.99,
+      "video": ""
+    },
+    {
+      "episode_id": 5,
+      "seed": 9001,
+      "task_id": 2,
+      "task": "pick the yellow cube and place it into the gray tray",
+      "success": true,
+      "success_at_step": 134,
+      "num_chunks": 3,
+      "mean_rtt_ms": 2406.09,
+      "video": ""
+    },
+    {
+      "episode_id": 6,
+      "seed": 9002,
+      "task_id": 0,
+      "task": "pick the red cube and place it into the blue tray",
+      "success": true,
+      "success_at_step": 140,
+      "num_chunks": 3,
+      "mean_rtt_ms": 2406.29,
+      "video": ""
+    },
+    {
+      "episode_id": 7,
+      "seed": 9002,
+      "task_id": 1,
+      "task": "pick the green cube and place it on top of the box",
+      "success": true,
+      "success_at_step": 98,
+      "num_chunks": 2,
+      "mean_rtt_ms": 2413.37,
+      "video": ""
+    },
+    {
+      "episode_id": 8,
+      "seed": 9002,
+      "task_id": 2,
+      "task": "pick the yellow cube and place it into the gray tray",
+      "success": false,
+      "success_at_step": null,
+      "num_chunks": 4,
+      "mean_rtt_ms": 2408.35,
+      "video": ""
+    },
+    {
+      "episode_id": 9,
+      "seed": 9003,
+      "task_id": 0,
+      "task": "pick the red cube and place it into the blue tray",
+      "success": false,
+      "success_at_step": null,
+      "num_chunks": 4,
+      "mean_rtt_ms": 2409.57,
+      "video": ""
+    },
+    {
+      "episode_id": 10,
+      "seed": 9003,
+      "task_id": 1,
+      "task": "pick the green cube and place it on top of the box",
+      "success": true,
+      "success_at_step": 96,
+      "num_chunks": 2,
+      "mean_rtt_ms": 2398.39,
+      "video": ""
+    },
+    {
+      "episode_id": 11,
+      "seed": 9003,
+      "task_id": 2,
+      "task": "pick the yellow cube and place it into the gray tray",
+      "success": false,
+      "success_at_step": null,
+      "num_chunks": 4,
+      "mean_rtt_ms": 2408.22,
+      "video": ""
+    },
+    {
+      "episode_id": 12,
+      "seed": 9004,
+      "task_id": 0,
+      "task": "pick the red cube and place it into the blue tray",
+      "success": true,
+      "success_at_step": 130,
+      "num_chunks": 3,
+      "mean_rtt_ms": 2402.43,
+      "video": ""
+    },
+    {
+      "episode_id": 13,
+      "seed": 9004,
+      "task_id": 1,
+      "task": "pick the green cube and place it on top of the box",
+      "success": true,
+      "success_at_step": 99,
+      "num_chunks": 2,
+      "mean_rtt_ms": 2396.73,
+      "video": ""
+    },
+    {
+      "episode_id": 14,
+      "seed": 9004,
+      "task_id": 2,
+      "task": "pick the yellow cube and place it into the gray tray",
+      "success": true,
+      "success_at_step": 132,
+      "num_chunks": 3,
+      "mean_rtt_ms": 2404.2,
+      "video": ""
+    },
+    {
+      "episode_id": 15,
+      "seed": 9005,
+      "task_id": 0,
+      "task": "pick the red cube and place it into the blue tray",
+      "success": true,
+      "success_at_step": 124,
+      "num_chunks": 3,
+      "mean_rtt_ms": 2403.31,
+      "video": ""
+    },
+    {
+      "episode_id": 16,
+      "seed": 9005,
+      "task_id": 1,
+      "task": "pick the green cube and place it on top of the box",
+      "success": true,
+      "success_at_step": 99,
+      "num_chunks": 2,
+      "mean_rtt_ms": 2403.25,
+      "video": ""
+    },
+    {
+      "episode_id": 17,
+      "seed": 9005,
+      "task_id": 2,
+      "task": "pick the yellow cube and place it into the gray tray",
+      "success": true,
+      "success_at_step": 130,
+      "num_chunks": 3,
+      "mean_rtt_ms": 2410.65,
+      "video": ""
+    },
+    {
+      "episode_id": 18,
+      "seed": 9006,
+      "task_id": 0,
+      "task": "pick the red cube and place it into the blue tray",
+      "success": true,
+      "success_at_step": 130,
+      "num_chunks": 3,
+      "mean_rtt_ms": 2403.52,
+      "video": ""
+    },
+    {
+      "episode_id": 19,
+      "seed": 9006,
+      "task_id": 1,
+      "task": "pick the green cube and place it on top of the box",
+      "success": true,
+      "success_at_step": 97,
+      "num_chunks": 2,
+      "mean_rtt_ms": 2411.67,
+      "video": ""
+    },
+    {
+      "episode_id": 20,
+      "seed": 9006,
+      "task_id": 2,
+      "task": "pick the yellow cube and place it into the gray tray",
+      "success": false,
+      "success_at_step": null,
+      "num_chunks": 4,
+      "mean_rtt_ms": 2401.62,
+      "video": ""
+    },
+    {
+      "episode_id": 21,
+      "seed": 9007,
+      "task_id": 0,
+      "task": "pick the red cube and place it into the blue tray",
+      "success": true,
+      "success_at_step": 131,
+      "num_chunks": 3,
+      "mean_rtt_ms": 2404.33,
+      "video": ""
+    },
+    {
+      "episode_id": 22,
+      "seed": 9007,
+      "task_id": 1,
+      "task": "pick the green cube and place it on top of the box",
+      "success": true,
+      "success_at_step": 97,
+      "num_chunks": 2,
+      "mean_rtt_ms": 2403.19,
+      "video": ""
+    },
+    {
+      "episode_id": 23,
+      "seed": 9007,
+      "task_id": 2,
+      "task": "pick the yellow cube and place it into the gray tray",
+      "success": true,
+      "success_at_step": 124,
+      "num_chunks": 3,
+      "mean_rtt_ms": 2413.88,
+      "video": ""
+    },
+    {
+      "episode_id": 24,
+      "seed": 9008,
+      "task_id": 0,
+      "task": "pick the red cube and place it into the blue tray",
+      "success": true,
+      "success_at_step": 124,
+      "num_chunks": 3,
+      "mean_rtt_ms": 2404.93,
+      "video": ""
+    },
+    {
+      "episode_id": 25,
+      "seed": 9008,
+      "task_id": 1,
+      "task": "pick the green cube and place it on top of the box",
+      "success": true,
+      "success_at_step": 98,
+      "num_chunks": 2,
+      "mean_rtt_ms": 2410.04,
+      "video": ""
+    },
+    {
+      "episode_id": 26,
+      "seed": 9008,
+      "task_id": 2,
+      "task": "pick the yellow cube and place it into the gray tray",
+      "success": true,
+      "success_at_step": 127,
+      "num_chunks": 3,
+      "mean_rtt_ms": 2398.14,
+      "video": ""
+    },
+    {
+      "episode_id": 27,
+      "seed": 9009,
+      "task_id": 0,
+      "task": "pick the red cube and place it into the blue tray",
+      "success": true,
+      "success_at_step": 130,
+      "num_chunks": 3,
+      "mean_rtt_ms": 2398.58,
+      "video": ""
+    },
+    {
+      "episode_id": 28,
+      "seed": 9009,
+      "task_id": 1,
+      "task": "pick the green cube and place it on top of the box",
+      "success": true,
+      "success_at_step": 97,
+      "num_chunks": 2,
+      "mean_rtt_ms": 2404.54,
+      "video": ""
+    },
+    {
+      "episode_id": 29,
+      "seed": 9009,
+      "task_id": 2,
+      "task": "pick the yellow cube and place it into the gray tray",
+      "success": true,
+      "success_at_step": 125,
+      "num_chunks": 3,
+      "mean_rtt_ms": 2410.89,
+      "video": ""
+    }
+  ]
+}
